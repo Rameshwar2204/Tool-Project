@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Neighborhood Tool Library</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Icons -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="wrapper">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+<div class="logo">
+<i class="fa-solid fa-screwdriver-wrench"></i>
+<div>
+<h5>Neighborhood</h5>
+<span>Tool Library</span>
+</div>
+</div>
+
+<div class="menu-title">Dashboard</div>
+
+<a onclick="showSection('dashboardSection')">
+<i class="fa-solid fa-house"></i> Dashboard
+</a>
+
+<a onclick="showSection('addToolSection')">
+<i class="fa-solid fa-plus"></i> Add Tool
+</a>
+
+<a onclick="showSection('toolListSection')">
+<i class="fa-solid fa-list"></i> Tool List
+</a>
+
+<a onclick="showSection('borrowedSection')">
+<i class="fa-solid fa-handshake"></i> Borrowed Tools
+</a>
+
+<a onclick="showSection('statisticsSection')">
+<i class="fa-solid fa-chart-column"></i> Statistics
+</a>
+
+</div>
+
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+<!-- TOPBAR -->
+<div class="topbar">
+<h4><i class="fa-solid fa-screwdriver-wrench" style="color: rgb(0, 251, 255);"></i> Smart Tool Sharing Platform <i class="fa-solid fa-screwdriver-wrench" style="color: rgb(0, 251, 255);"></i></h4>
+
+<div class="top-right">
+
+<input type="text" id="searchInput" placeholder="Search tools...">
+
+<button class="btn btn-primary" onclick="showSection('addToolSection')">
++ Add Tool
+</button>
+
+</div>
+</div>
+
+
+<!-- DASHBOARD -->
+<div id="dashboardSection">
+
+<div class="glass-card">
+
+<h2 style="font-size:38px;">Dashboard</h2>
+
+<p style="font-size:22px;">
+Welcome to <strong>Neighborhood Tool Library</strong> – a community platform where neighbors can share and borrow tools easily.
+</p>
+
+<br>
+
+<div class="row text-center">
+
+<div class="col-md-4">
+<div class="card p-3 text-center" style="background:rgba(255,255,255,0.08); border:none; color:white;">
+<i class="fa-solid fa-toolbox" style="font-size:40px; color:#4ade80;"></i>
+<h5 class="mt-2">Add Tools</h5>
+<p>Share your tools with your community.</p>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card p-3 text-center" style="background:rgba(255,255,255,0.08); border:none; color:white;">
+<i class="fa-solid fa-screwdriver-wrench" style="font-size:40px; color:#60a5fa;"></i>
+<h5 class="mt-2">Explore Tools</h5>
+<p>Explore available tools from neighbors.</p>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card p-3 text-center" style="background:rgba(255,255,255,0.08); border:none; color:white;">
+<i class="fa-solid fa-handshake" style="font-size:40px; color:#facc15;"></i>
+<h5 class="mt-2">Borrow Tools</h5>
+<p>Borrow tools easily and return when done.</p>
+</div>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ADD TOOL -->
+<div id="addToolSection" style="display:none">
+
+<div class="glass-card">
+
+<h4>Add Tool</h4>
+
+<input id="name" class="form-control mb-2" placeholder="Tool Name">
+<input id="description" class="form-control mb-2" placeholder="Description">
+<input id="owner" class="form-control mb-2" placeholder="Owner">
+
+<button class="btn btn-primary mt-2" onclick="addTool()">Save Tool</button>
+
+</div>
+
+</div>
+
+
+<!-- TOOL LIST -->
+<div id="toolListSection" style="display:none">
+
+<div class="glass-card">
+
+<table class="table">
+
+<thead>
+<tr>
+<th>Tool Name</th>
+<th>Description</th>
+<th>Owner</th>
+<th>Actions</th>
+</tr>
+</thead>
+
+<tbody id="toolTable"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+
+
+
+<!-- BORROWED TOOLS -->
+<div id="borrowedSection" style="display:none">
+
+<div class="glass-card">
+<h3>Borrowed Tools</h3>
+<p>No borrowed tools yet</p>
+</div>
+
+</div>
+
+
+<!-- STATISTICS -->
+<div id="statisticsSection" style="display:none">
+
+<div class="glass-card">
+
+<h3>Statistics</h3>
+
+<p>Total Tools: <span id="totalTools">0</span></p>
+<p>Borrowed Tools: <span id="borrowedCount">0</span></p>
+<p>Available Tools: <span id="availableCount">0</span></p>
+
+
+</div>
+
+</div>
+
+
+<script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
